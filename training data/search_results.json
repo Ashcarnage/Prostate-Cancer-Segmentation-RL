@@ -1,0 +1,33 @@
+{
+  "best_architecture": {
+    "patch_hw": 1,
+    "patch_d": 4,
+    "pooling_stride_stage3": 0,
+    "pooling_stride_stage4": 1,
+    "dilation_rate_stage2": 0,
+    "dilation_rate_stage3": 2,
+    "dilation_rate_stage4": 0,
+    "activation_function": 1,
+    "skip_connections": 14
+  },
+  "best_dice_score": 0.6105366945266724,
+  "patch_sizes": {
+    "hw_sizes": [
+      32,
+      48,
+      64,
+      80,
+      96
+    ],
+    "d_sizes": [
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "base_channels": 32
+  },
+  "total_episodes": 300,
+  "final_entropy": 1.4548368453979492
+}

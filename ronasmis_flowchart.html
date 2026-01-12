@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RONASMIS Model Architecture Flowchart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg-deep: #0f172a;
+            --bg-glass: rgba(30, 41, 59, 0.7);
+            --primary: #4ecca3;
+            --secondary: #00d2ff;
+            --accent: #e94560;
+            --gold: #f8b500;
+            --text-main: #f1f5f9;
+            --text-dim: #94a3b8;
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(78, 204, 163, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(0, 210, 255, 0.05) 0%, transparent 40%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .flowchart-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin-bottom: 40px;
+            overflow: visible;
+            transition: transform 0.3s ease;
+        }
+
+        .mermaid {
+            background: transparent !important;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Customize Mermaid Styles */
+        .node rect,
+        .node circle,
+        .node polygon,
+        .node path {
+            filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.2));
+        }
+
+        .legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .info-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-snippet {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--secondary);
+            margin-top: 10px;
+            display: block;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>RONASMIS FLOW</h1>
+            <p class="subtitle">Resource Optimized Neural Architecture Search for 3D Medical Image Segmentation</p>
+        </header>
+
+        <div class="flowchart-card">
+            <div class="mermaid">
+                graph TD
+                %% Global Styles
+                classDef controller fill:#1a1a2e,stroke:#4ecca3,stroke-width:2px,color:#fff;
+                classDef searchspace fill:#162447,stroke:#e94560,stroke-width:2px,color:#fff;
+                classDef childnet fill:#1b1b2f,stroke:#00d2ff,stroke-width:2px,color:#fff;
+                classDef innovation fill:#393e46,stroke:#f8b500,stroke-width:3px,color:#fff,stroke-dasharray: 5 5;
+                classDef loss fill:#2d033b,stroke:#810ca8,stroke-width:2px,color:#fff;
+
+                subgraph Controller_Loop ["<b>RL CONTROLLER: LSTM-BASED SEARCH</b>"]
+                C1(<b>Start Token</b><br />LSTM H0/C0) --> C2["<b>P-Size Decision</b><br />Patch HW & D"]
+                C2 --> C3["<b>Pool Decision</b><br />Stride Stage 3/4"]
+                C3 --> C4["<b>Pool Decision</b><br />Stride Stage 3/4"]
+                C4 --> C5["<b>Act Decision</b><br />ReLU/Leaky/ELU"]
+                C5 --> C6["<b>Skip Bits</b><br />2^6 Combos"]
+                C6 --> C7{"<i>Architecture Spec</i>"}
+                end
+
+                subgraph Shared_Memory ["<b>PARAMETER SHARING BANK</b>"]
+                C7 --> SM1["Retrieve Compatibility"]
+                SW[("<b>WEIGHT BANK</b><br />Shared Templates")] -- "Apply Weights" --> SM1
+                SM1 --> CN_INIT["Initialize Child Net"]
+                end
+
+                subgraph Child_Architecture ["<b>CHILD NETWORK: 3D EVOLVED U-NET</b>"]
+                input["<b>DWI Input</b>"] --> E1["<b>Enc: Stage 1</b><br />32 Ch | S:2"]
+                E1 --> E2["<b>Enc: Stage 2</b><br />64 Ch | Dil:S"]
+                E2 --> E3["<b>Enc: Stage 3</b><br />128 Ch | Pool:S"]
+                E3 --> E4["<b>Bottleneck</b><br />256 Ch"]
+
+                E4 --> D3["<b>Dec: Stage 3</b><br />Up + Skip SUM"]
+                D3 --> D2["<b>Dec: Stage 2</b><br />Up + Skip SUM"]
+                D2 --> D1["<b>Dec: Stage 1</b><br />Up + Skip SUM"]
+
+                E3 -. "Element-wise SUM" .-> D3
+                E2 -. "Element-wise SUM" .-> D2
+                E1 -. "Element-wise SUM" .-> D1
+
+                D3 --> DS3["Supervision 1"]
+                D2 --> DS2["Supervision 2"]
+                D1 --> OUT["<b>Final Mask</b>"]
+                end
+
+                subgraph Optimization ["<b>REWARD & UPDATES</b>"]
+                OUT & DS3 & DS2 --> DL["<b>Dice Loss</b><br />Multi-Scale Weight 0.4"]
+                DL --> BP["Backpropagation"]
+                BP --> WU["<b>UPDATE BANK</b><br />EMA Weight Sync"]
+                WU --> REW["<b>Calculate Reward</b><br />Dice Score"]
+                REW --> CTRL_UP["<b>Policy Gradient</b><br />Update LSTM"]
+                end
+
+                CTRL_UP -- "Loop Episodes" --> C1
+
+                class C1,C2,C3,C4,C5,C6,C7 controller;
+                class SW,SM1,CN_INIT searchspace;
+                class E1,E2,E3,E4,D1,D2,D3 innovation;
+                class input,OUT,DS2,DS3 childnet;
+                class DL,BP,WU,REW,CTRL_UP loss;
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="dot" style="background: #4ecca3; border: 1px solid #fff"></div>
+                    <span>RL Controller</span>
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #e94560; border: 1px solid #fff"></div>
+                    <span>Search Space Mgmt</span>
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #f8b500; border: 1px solid #fff"></div>
+                    <span>RONASMIS Innovation</span>
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #00d2ff; border: 1px solid #fff"></div>
+                    <span>Child Data Flow</span>
+                </div>
+                <div class="legend-item">
+                    <div class="dot" style="background: #810ca8; border: 1px solid #fff"></div>
+                    <span>Loss & Optimization</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>⚡ Parameter Sharing</h3>
+                <p>Crucial for the 1.39-day training capability. Weights are stored in a bank and synced with an EMA
+                    (Exponential Moving Average).</p>
+                <code class="code-snippet">param_manager.update_shared_weights(child_net)</code>
+            </div>
+            <div class="info-card">
+                <h3>📐 Efficient Skip Sum</h3>
+                <p>Uses Element-wise summation instead of concatenation to save 3D GPU memory VRAM.</p>
+                <code class="code-snippet">return decoder_features + encoder_features</code>
+            </div>
+            <div class="info-card">
+                <h3>🔍 Macro Search</h3>
+                <p>Search focuses on high-level decisions like Anisotropic Patch Sizes and Deep Supervision weights.</p>
+                <code class="code-snippet">actions['patch_hw'] = ...</code>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'dark',
+            securityLevel: 'loose',
+            flowchart: {
+                useMaxWidth: true,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+</body>
+
+</html>

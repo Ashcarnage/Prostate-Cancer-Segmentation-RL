@@ -1,0 +1,30 @@
+# Preprocessed data
+preprocessed_dwi_data/
+*.pt
+*.nrrd
+*.nii.gz
+*.nii
+
+# Models and checkpoints
+model/
+*.pth
+best_ronasmis_model.pt
+
+# Training outputs
+experiments/
+graphs/
+wandb/
+
+# Python environment
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+env/
+
+# OS files
+.DS_Store
+
+# Temporary files
+temp/
+RL_based_3D_Unet.md
